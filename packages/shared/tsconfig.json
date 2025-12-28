@@ -20,6 +20,6 @@
       "@shared/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "../immich/src/services/encryption.ts"],
   "exclude": ["node_modules", "dist"]
 }
