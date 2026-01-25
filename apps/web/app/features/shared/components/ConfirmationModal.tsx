@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircleIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import { useState } from 'react'
+import { Button } from '@ui/components/Button'
 
 interface ConfirmModalProps {
   isOpen: boolean
@@ -91,14 +92,14 @@ export function ConfirmModal({
             className="relative w-full max-w-md bg-white dark:bg-black rounded-2xl shadow-2xl border border-black/10 dark:border-white/10 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
+            <Button
+              variant='ghost'
               onClick={onClose}
               disabled={isConfirming}
               aria-label="Close modal"
-              className="absolute right-4 top-4 p-1.5 rounded-lg text-black/40 dark:text-white/40 hover:text-black/70 dark:hover:text-white/70 hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <XMarkIcon className="size-5" />
-            </button>
+            </Button>
 
             <div className="p-6">
               <div className={`mb-4 flex size-12 items-center justify-center rounded-full ${styles.iconBg}`}>
@@ -116,17 +117,17 @@ export function ConfirmModal({
               )}
 
               <div className="mt-6 flex gap-3">
-                <button
+                <Button
+                  variant='secondary'
                   onClick={onClose}
                   disabled={isConfirming}
-                  className="flex-1 px-4 py-2.5 rounded-full text-sm font-medium text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {cancelText}
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant='primary'
                   onClick={handleConfirm}
                   disabled={isConfirming}
-                  className={`flex-1 px-4 py-2.5 rounded-full text-sm font-medium text-white ${styles.buttonBg} transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2`}
                 >
                   {isConfirming ? (
                     <>
@@ -136,7 +137,7 @@ export function ConfirmModal({
                   ) : (
                     confirmText
                   )}
-                </button>
+                </Button>
               </div>
             </div>
           </motion.div>

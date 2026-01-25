@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { ExclamationTriangleIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import { useState } from 'react'
+import { Button } from '@ui/components/Button'
 
 interface DeleteModalProps {
   isOpen: boolean
@@ -55,12 +56,7 @@ export function DeleteModal({
             className="relative w-full max-w-md bg-white dark:bg-black rounded-2xl shadow-2xl border border-black/10 dark:border-white/10 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              onClick={onClose}
-              className="absolute right-4 top-4 p-1.5 rounded-lg text-black/40 dark:text-white/40 hover:text-black/70 dark:hover:text-white/70 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-            >
-              <XMarkIcon className="h-5 w-5" />
-            </button>
+            <Button onClick={onClose} variant="ghost" leftIcon={<XMarkIcon className="h-5 w-5" />} />
 
             <div className="p-6">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-950/50">
@@ -76,18 +72,10 @@ export function DeleteModal({
               </div>
 
               <div className="mt-6 flex gap-3">
-                <button
-                  onClick={onClose}
-                  disabled={isDeleting}
-                  className="flex-1 px-4 py-2.5 rounded-full text-sm font-medium text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
+                <Button onClick={onClose} disabled={isDeleting} variant="secondary">
                   {cancelText}
-                </button>
-                <button
-                  onClick={handleConfirm}
-                  disabled={isDeleting}
-                  className="flex-1 px-4 py-2.5 rounded-full text-sm font-medium text-white bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
+                </Button>
+                <Button onClick={handleConfirm} disabled={isDeleting} variant="destructive">
                   {isDeleting ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -96,7 +84,7 @@ export function DeleteModal({
                   ) : (
                     confirmText
                   )}
-                </button>
+                </Button>
               </div>
             </div>
           </motion.div>
